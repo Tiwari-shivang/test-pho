@@ -1,0 +1,32 @@
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore environment and config files
+.env
+*.env
+
+# Ignore virtual environments
+venv/
+.env/
+
+logs/
+
+# Ignore Git and Docker files
+.git
+.gitignore
+.dockerignore
+Dockerfile
+sonar-project.properties
+
+stripe_*.json
+z-stripe-full-setup/
+
+.github/
+
+# Ignore node modules if it's a JS/TS project
+node_modules/
+
+# Ignore IDE/editor settings
+.vscode/
+.idea

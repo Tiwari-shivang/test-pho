@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>{{subject}}</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body { 
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: #0a0e1a;
+      margin: 0;
+      padding: 40px 20px;
+      min-height: 100vh;
+      text-align: center;
+      line-height: 1.6;
+    }
+    
+    .email-wrapper {
+      max-width: 600px;
+      margin: 0 auto;
+      background: linear-gradient(135deg, #1a1f2e 0%, #0f1419 100%);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(52, 211, 153, 0.1);
+      position: relative;
+    }
+    
+    .email-wrapper::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(52, 211, 153, 0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    
+    .header {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      padding: 50px 40px;
+      text-align: center;
+      position: relative;
+      border-bottom: 1px solid rgba(52, 211, 153, 0.2);
+    }
+    
+    .logo {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 30px auto;
+      display: block;
+      background: rgba(52, 211, 153, 0.1);
+      border-radius: 50%;
+      padding: 15px;
+      border: 2px solid rgba(52, 211, 153, 0.3);
+      position: relative;
+    }
+    
+    .logo img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      filter: brightness(1.1);
+    }
+    
+    .brand-name {
+      font-size: 36px;
+      font-weight: 300;
+      color: #ffffff;
+      margin: 20px 0 15px 0;
+      letter-spacing: 2px;
+    }
+    
+    .brand-name .eva {
+      color: #34d399;
+    }
+    
+    .tagline {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 16px;
+      font-weight: 400;
+      margin: 0;
+      line-height: 1.5;
+    }
+    
+    .content {
+      padding: 50px 40px;
+      text-align: center;
+      position: relative;
+    }
+    
+    .welcome-title {
+      color: #ffffff;
+      font-size: 28px;
+      font-weight: 600;
+      margin-bottom: 15px;
+    }
+    
+    .message {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 16px;
+      line-height: 1.7;
+      margin-bottom: 40px;
+      font-weight: 400;
+    }
+    
+    .otp-container {
+      background: linear-gradient(135deg, rgba(52, 211, 153, 0.1) 0%, rgba(52, 211, 153, 0.05) 100%);
+      border: 2px solid rgba(52, 211, 153, 0.3);
+      border-radius: 12px;
+      padding: 35px 25px;
+      margin: 40px 0;
+      position: relative;
+      backdrop-filter: blur(10px);
+    }
+    
+    .otp-container::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background: linear-gradient(90deg, #34d399, #10b981, #059669);
+      border-radius: 12px 12px 0 0;
+    }
+    
+    .otp-label {
+      color: #34d399;
+      font-size: 13px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 20px;
+    }
+    
+    .otp-code { 
+      font-size: 38px;
+      font-weight: 700;
+      color: #34d399;
+      margin: 20px 0;
+      letter-spacing: 10px;
+      font-family: 'Courier New', Monaco, monospace;
+      text-shadow: 0 0 20px rgba(52, 211, 153, 0.3);
+    }
+    
+    .otp-expires {
+      color: #fbbf24;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .otp-expires::before {
+      content: '⏰';
+      font-size: 16px;
+    }
+    
+    .cta-button { 
+      background: linear-gradient(135deg, #34d399 0%, #10b981 100%);
+      color: #ffffff;
+      padding: 16px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 15px;
+      font-weight: 600;
+      margin: 30px 0;
+      display: inline-block;
+      transition: all 0.3s ease;
+      box-shadow: 0 8px 25px rgba(52, 211, 153, 0.3);
+      border: none;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+    }
+    
+    .cta-button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 35px rgba(52, 211, 153, 0.4);
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    }
+    
+    .footer {
+      background: linear-gradient(135deg, #111827 0%, #0f172a 100%);
+      padding: 30px 40px;
+      text-align: center;
+      border-top: 1px solid rgba(52, 211, 153, 0.1);
+    }
+    
+    .footer p {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.6);
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+    
+    .footer .brand {
+      font-weight: 500;
+      color: rgba(255, 255, 255, 0.8);
+    }
+    
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.3), transparent);
+      margin: 20px 0;
+    }
+    
+    .particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-image: 
+        radial-gradient(2px 2px at 20px 30px, rgba(52, 211, 153, 0.3), transparent),
+        radial-gradient(2px 2px at 40px 70px, rgba(52, 211, 153, 0.2), transparent),
+        radial-gradient(1px 1px at 90px 40px, rgba(52, 211, 153, 0.4), transparent),
+        radial-gradient(1px 1px at 130px 80px, rgba(52, 211, 153, 0.3), transparent);
+      background-repeat: repeat;
+      background-size: 150px 100px;
+      opacity: 0.6;
+      pointer-events: none;
+    }
+    
+    @media (max-width: 600px) {
+      body { 
+        padding: 20px 10px; 
+      }
+      
+      .email-wrapper {
+        margin: 0;
+        border-radius: 0;
+      }
+      
+      .header {
+        padding: 40px 25px;
+      }
+      
+      .content { 
+        padding: 40px 25px; 
+      }
+      
+      .brand-name { 
+        font-size: 28px; 
+      }
+      
+      .welcome-title {
+        font-size: 24px;
+      }
+      
+      .otp-code { 
+        font-size: 32px; 
+        letter-spacing: 6px; 
+      }
+      
+      .logo {
+        width: 70px;
+        height: 70px;
+      }
+      
+      .footer {
+        padding: 25px 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="email-wrapper">
+  <div class="particles"></div>
+  
+  <div class="header">
+    <div class="logo">
+      <img src="https://evaspeaks.ai/images/eva_logo.png" alt="Eva Speaks Logo">
+    </div>
+    <div class="brand-name"><span class="eva">eva</span> speaks</div>
+    <div class="tagline">The intelligent virtual receptionist</div>
+  </div>
+  
+  <div class="content">
+    <h1 class="welcome-title">Welcome to Eva Speaks!</h1>
+    <div class="message">{{message}}</div>
+
+    {% if otp %}
+      <div class="otp-container">
+        <div class="otp-label">Your Verification Code</div>
+        <div class="otp-code">{{otp}}</div>
+        {% if otp_expires %}
+          <div class="otp-expires">Expires in {{otp_expires}}</div>
+        {% endif %}
+      </div>
+    {% endif %}
+
+    {% if button_url %}
+      <a href="{{button_url}}" class="cta-button">{{button_text}}</a>
+    {% endif %}
+  </div>
+
+  <div class="footer">
+    <div class="divider"></div>
+    <p>If you didn't request this, you can safely ignore this email.</p>
+    <p class="brand">This is an automated message from Eva Speaks.</p>
+  </div>
+</div>
+
+</body>
+</html>

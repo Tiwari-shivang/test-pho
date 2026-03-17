@@ -1,0 +1,25 @@
+services:
+  firestore:
+    image: gcr.io/google.com/cloudsdktool/cloud-sdk:emulators
+    container_name: firestore_emulator
+    command: gcloud emulators firestore start --host-port=0.0.0.0:8081
+    ports:
+      - "8081:8081"
+
+  backend:
+    build: .
+    container_name: ai_receptionist_api
+    restart: unless-stopped
+    command: uvicorn main:app --host 0.0.0.0 --port 8080 --reload
+    ports:
+      - "8080:8080"
+    env_file:
+      - .env
+    environment:
+      - FIRESTORE_EMULATOR_HOST=firestore:8081
+      - GCP_PROJECT_ID=local-project
+      - FIRESTORE_DATABASE=(default)
+    volumes:
+      - .:/app
+    depends_on:
+      - firestore
